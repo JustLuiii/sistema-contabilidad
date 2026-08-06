@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Catálogo de Cuentas</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+</div>
+</nav>
+
+<div class="container mt-5">
+
+<div class="d-flex justify-content-between">
+
+<h2>Catálogo de Cuentas</h2>
+
+<a href="/cuentas/nuevo" class="btn btn-success">
+
+Nueva Cuenta
+
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped mt-4">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Código</th>
+
+<th>Nombre</th>
+
+<th>Tipo</th>
+
+<th>Moneda</th>
+
+<th>Nivel</th>
+
+<th>Cuenta Mayor</th>
+
+<th>Permite Transacciones</th>
+
+<th>Balance</th>
+
+<th>Estado</th>
+
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="item:${lista}">
+
+<td th:text="${item.codigo}"></td>
+
+<td th:text="${item.nombre}"></td>
+
+<td th:text="${item.tipoCuenta.nombre}"></td>
+
+<td th:text="${item.moneda.nombre}"></td>
+
+<td th:text="${item.nivel}"></td>
+
+<td th:text="${item.cuentaMayor != null ? item.cuentaMayor.codigo : '-'}"></td>
+
+<td th:text="${item.permiteTransacciones} ? 'Sí' : 'No'"></td>
+
+<td th:text="${item.balance}"></td>
+
+<td th:text="${item.estado}"></td>
+
+<td>
+
+<a th:href="@{/cuentas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
+
+Editar
+
+</a>
+
+<a th:href="@{/cuentas/eliminar/{id}(id=${item.id})}" class="btn btn-danger btn-sm">
+
+Eliminar
+
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<a href="/" class="btn btn-secondary">
+
+Volver
+
+</a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Tipos de Cuenta</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+
+<div class="container">
+
+<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="d-flex justify-content-between mb-4">
+
+<h2>Tipos de Cuenta</h2>
+
+<a href="/tipos-cuenta/nuevo" class="btn btn-success">
+
+Nuevo
+
+</a>
+
+</div>
+
+<table class="table table-striped table-bordered shadow">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+
+<th>Nombre</th>
+
+<th>Origen</th>
+
+<th>Estado</th>
+
+<th width="220">Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="item : ${lista}">
+
+<td th:text="${item.id}"></td>
+
+<td th:text="${item.nombre}"></td>
+
+<td th:text="${item.origen}"></td>
+
+<td th:text="${item.estado}"></td>
+
+<td>
+
+<a th:href="@{/tipos-cuenta/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
+
+Editar
+
+</a>
+
+<a th:href="@{/tipos-cuenta/eliminar/{id}(id=${item.id})}" class="btn btn-danger btn-sm">
+
+Eliminar
+
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<a href="/" class="btn btn-secondary">
+
+Volver
+
+</a>
+
+</div>
+
+</body>
+
+</html>

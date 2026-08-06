@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Consulta de Entradas Contables</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+
+<div class="container">
+
+<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<h2>Consulta de Entradas Contables por Criterios</h2>
+
+<form th:action="@{/entradas/buscar}" method="get" class="row g-3 mt-2 mb-4 p-3 shadow-sm border rounded">
+
+<div class="col-md-3">
+<label>Cuenta</label>
+<select class="form-select" name="cuentaId">
+<option value="">-- Todas --</option>
+<option th:each="c:${cuentas}" th:value="${c.id}" th:text="${c.codigo} + ' - ' + ${c.nombre}"
+        th:selected="${cuentaId != null and cuentaId == c.id}"></option>
+</select>
+</div>
+
+<div class="col-md-3">
+<label>Auxiliar</label>
+<select class="form-select" name="auxiliarId">
+<option value="">-- Todos --</option>
+<option th:each="a:${auxiliares}" th:value="${a.id}" th:text="${a.nombre}"
+        th:selected="${auxiliarId != null and auxiliarId == a.id}"></option>
+</select>
+</div>
+
+<div class="col-md-2">
+<label>Fecha Desde</label>
+<input type="date" class="form-control" name="fechaDesde" th:value="${fechaDesde}">
+</div>
+
+<div class="col-md-2">
+<label>Fecha Hasta</label>
+<input type="date" class="form-control" name="fechaHasta" th:value="${fechaHasta}">
+</div>
+
+<div class="col-md-2">
+<label>Estado</label>
+<select class="form-select" name="estado">
+<option value="">-- Todos --</option>
+<option value="ACTIVO" th:selected="${estado != null and estado.name() == 'ACTIVO'}">Activo</option>
+<option value="INACTIVO" th:selected="${estado != null and estado.name() == 'INACTIVO'}">Inactivo</option>
+</select>
+</div>
+
+<div class="col-12">
+<button type="submit" class="btn btn-primary">Buscar</button>
+<a href="/entradas/buscar" class="btn btn-secondary">Limpiar</a>
+</div>
+
+</form>
+
+<h5 th:text="${'Resultados: ' + #lists.size(resultados)}"></h5>
+
+<table class="table table-striped table-bordered shadow mt-3">
+
+<thead class="table-dark">
+<tr>
+<th>No. Asiento</th>
+<th>Fecha</th>
+<th>Descripción</th>
+<th>Cuenta</th>
+<th>Auxiliar</th>
+<th>Débito</th>
+<th>Crédito</th>
+<th>Estado</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="item:${resultados}">
+<td th:text="${item.numeroAsiento}"></td>
+<td th:text="${item.fecha}"></td>
+<td th:text="${item.descripcion}"></td>
+<td th:text="${item.cuenta.nombre}"></td>
+<td th:text="${item.auxiliar.nombre}"></td>
+<td th:text="${item.debito}"></td>
+<td th:text="${item.credito}"></td>
+<td th:text="${item.estado}"></td>
+</tr>
+<tr th:if="${#lists.isEmpty(resultados)}">
+<td colspan="8" class="text-center text-muted">No hay resultados para los criterios seleccionados</td>
+</tr>
+</tbody>
+
+</table>
+
+<a href="/entradas" class="btn btn-secondary">Volver a Entradas</a>
+
+</div>
+
+</body>
+
+</html>
