@@ -1,6 +1,7 @@
 package com.contabilidad.sistemacontabilidad.controller;
 
 import com.contabilidad.sistemacontabilidad.dto.AsientoContableResponse;
+import com.contabilidad.sistemacontabilidad.dto.EntradaContableLineaResponse;
 import com.contabilidad.sistemacontabilidad.dto.EntradaContableRequest;
 import com.contabilidad.sistemacontabilidad.dto.ErrorResponse;
 import com.contabilidad.sistemacontabilidad.entity.EntradaContable;
@@ -15,28 +16,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Servicio Web que expone este módulo de Contabilidad a los Sistemas
- * Auxiliares (ej: Nóminas, Facturación, CxC, CxP) para que registren
- * automáticamente sus Asientos Contables.
- *
- * Estructura acordada con el profesor ("Forma 2" / "Datos a Requerir WS
- * Asiento Contable"): una sola línea con la cuenta a debitar, la cuenta a
- * acreditar y el monto. Contabilidad genera automáticamente el número de
- * asiento, la fecha (fecha del sistema) y el estado — el grupo NO debe
- * enviar esos tres datos.
- *
- * Ejemplo de consumo (Nóminas registrando el pago de una quincena):
- *
- * POST /api/entradas
- * {
- *   "auxiliarId": 2,
- *   "cuentaDebitoId": 3,
- *   "cuentaCreditoId": 1,
- *   "descripcion": "Pago nómina quincena Agosto",
- *   "monto": 50000.00
- * }
- */
 @RestController
 @RequestMapping("/api/entradas")
 public class EntradaContableApiController {
@@ -45,6 +24,25 @@ public class EntradaContableApiController {
 
     public EntradaContableApiController(EntradaContableService entradaService){
         this.entradaService = entradaService;
+    }
+
+    /** GET /api/entradas — consulta de las líneas ya registradas, opcionalmente filtradas por auxiliar. */
+    @GetMapping
+    public List<EntradaContableLineaResponse> consultar(@RequestParam(required = false) Long auxiliarId){
+
+        return entradaService.buscarPorCriterios(null, auxiliarId, null, null, null).stream()
+                .map(e -> new EntradaContableLineaResponse(
+                        e.getId(),
+                        e.getNumeroAsiento(),
+                        e.getFecha(),
+                        e.getDescripcion(),
+                        e.getCuenta().getNombre(),
+                        e.getAuxiliar().getNombre(),
+                        e.getDebito(),
+                        e.getCredito(),
+                        e.getEstado().name()
+                ))
+                .toList();
     }
 
     @PostMapping
