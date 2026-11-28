@@ -1,131 +1,72 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-
-<meta charset="UTF-8">
-
-<title>Tipos de Moneda</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet" th:href="@{/css/style.css}">
-
-</head>
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tipos de Moneda')}"></head>
 <body>
+<div class="app">
 
-<nav class="navbar navbar-dark bg-primary">
+    <aside th:replace="~{fragments/layout :: sidebar('monedas')}"></aside>
 
-<div class="container">
+    <main class="main">
 
-<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+        <header class="page-head">
+            <div>
+                <nav class="crumbs"><a href="/">Inicio</a><span>/</span>Catálogos</nav>
+                <h1>Tipos de Moneda</h1>
+                <p class="sub">Monedas del sistema y su última tasa cambiaria.</p>
+            </div>
+            <div class="head-actions">
+                <form th:action="@{/monedas/actualizar-tasas}" method="post">
+                    <button type="submit" class="btn btn-gold"><i class="bi bi-arrow-repeat"></i> Actualizar tasas (WS público)</button>
+                </form>
+                <a href="/monedas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva moneda</a>
+            </div>
+        </header>
 
+        <div th:if="${mensajeExito}" class="note note-ok"><i class="bi bi-check-circle"></i><span th:text="${mensajeExito}"></span></div>
+        <div th:if="${mensajeError}" class="note note-err"><i class="bi bi-exclamation-circle"></i><span th:text="${mensajeError}"></span></div>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Monedas registradas</h2>
+                <span class="count" th:text="${#lists.size(lista)} + ' registros'">0 registros</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Símbolo</th>
+                            <th>Código ISO</th>
+                            <th class="num">Última tasa cambiaria</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${lista}">
+                            <td class="id" th:text="${item.id}"></td>
+                            <td class="strong" th:text="${item.nombre}"></td>
+                            <td th:text="${item.simbolo}"></td>
+                            <td><span class="code-tag" th:if="${item.codigoIso}" th:text="${item.codigoIso}"></span></td>
+                            <td class="num" th:text="${item.ultimaTasaCambiaria != null} ? ${#numbers.formatDecimal(item.ultimaTasaCambiaria, 1, 'COMMA', 4, 'POINT')} : '—'"></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td>
+                                <div class="row-actions">
+                                    <a th:href="@{/monedas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Editar</a>
+                                    <a th:href="@{/monedas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('¿Eliminar esta moneda?');"><i class="bi bi-trash3"></i> Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(lista)}">
+                            <td colspan="7" class="empty"><i class="bi bi-inbox"></i>Aún no hay monedas registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
 </div>
-
-</nav>
-
-<div class="container mt-5">
-
-<div th:if="${mensajeExito}" class="alert alert-success" th:text="${mensajeExito}"></div>
-
-<div th:if="${mensajeError}" class="alert alert-danger" th:text="${mensajeError}"></div>
-
-<div class="d-flex justify-content-between mb-4">
-
-<h2>Tipos de Moneda</h2>
-
-<div>
-
-<form th:action="@{/monedas/actualizar-tasas}" method="post" class="d-inline">
-
-<button type="submit" class="btn btn-outline-primary">
-
-🔄 Actualizar Tasas (WS Público)
-
-</button>
-
-</form>
-
-<a href="/monedas/nuevo" class="btn btn-success">
-
-Nueva Moneda
-
-</a>
-
-</div>
-
-</div>
-
-<table class="table table-striped table-bordered shadow">
-
-<thead class="table-dark">
-
-<tr>
-
-<th>ID</th>
-
-<th>Nombre</th>
-
-<th>Símbolo</th>
-
-<th>Código ISO</th>
-
-<th>Última Tasa Cambiaria</th>
-
-<th>Estado</th>
-
-<th width="220">Acciones</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr th:each="item : ${lista}">
-
-<td th:text="${item.id}"></td>
-
-<td th:text="${item.nombre}"></td>
-
-<td th:text="${item.simbolo}"></td>
-
-<td th:text="${item.codigoIso}"></td>
-
-<td th:text="${item.ultimaTasaCambiaria}"></td>
-
-<td th:text="${item.estado}"></td>
-
-<td>
-
-<a th:href="@{/monedas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
-
-Editar
-
-</a>
-
-<a th:href="@{/monedas/eliminar/{id}(id=${item.id})}" class="btn btn-danger btn-sm">
-
-Eliminar
-
-</a>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-<a href="/" class="btn btn-secondary">
-
-Volver
-
-</a>
-
-</div>
-
 </body>
-
 </html>

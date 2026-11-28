@@ -1,115 +1,61 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
-<head>
-
-<meta charset="UTF-8">
-
-<title>Moneda</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet" th:href="@{/css/style.css}">
-
-</head>
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Moneda')}"></head>
 <body>
+<div class="app">
 
-<nav class="navbar navbar-dark bg-primary">
-<div class="container">
-<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+    <aside th:replace="~{fragments/layout :: sidebar('monedas')}"></aside>
+
+    <main class="main">
+
+        <header class="page-head">
+            <div>
+                <nav class="crumbs"><a href="/">Inicio</a><span>/</span><a href="/monedas">Monedas</a></nav>
+                <h1 th:text="${moneda.id == null} ? 'Nueva moneda' : 'Editar moneda'">Moneda</h1>
+            </div>
+        </header>
+
+        <form th:action="@{/monedas/guardar}" th:object="${moneda}" method="post" class="panel form-panel">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="panel-head"><h2>Datos de la moneda</h2></div>
+
+            <div class="panel-body form-grid">
+                <div>
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" th:field="*{nombre}" required>
+                </div>
+                <div>
+                    <label class="form-label">Símbolo</label>
+                    <input type="text" class="form-control" th:field="*{simbolo}" required>
+                </div>
+                <div>
+                    <label class="form-label">Código ISO</label>
+                    <input type="text" maxlength="3" class="form-control text-uppercase" th:field="*{codigoIso}" placeholder="USD, EUR, DOP">
+                    <div class="form-hint">Se usa para consultar el WS público de tasa cambiaria.</div>
+                </div>
+                <div>
+                    <label class="form-label">Última tasa cambiaria</label>
+                    <input type="number" step="0.0001" min="0" class="form-control" th:field="*{ultimaTasaCambiaria}" required>
+                </div>
+                <div>
+                    <label class="form-label">Estado</label>
+                    <select class="form-select" th:field="*{estado}">
+                        <option value="ACTIVO">Activo</option>
+                        <option value="INACTIVO">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/monedas" class="btn btn-ghost">Cancelar</a>
+                <button class="btn btn-brand"><i class="bi bi-check2"></i> Guardar</button>
+            </div>
+
+        </form>
+
+    </main>
 </div>
-</nav>
-
-<div class="container mt-5">
-
-<h2>Moneda</h2>
-
-<form th:action="@{/monedas/guardar}" th:object="${moneda}" method="post">
-
-<input type="hidden" th:field="*{id}">
-
-<div class="mb-3">
-
-<label>Nombre</label>
-
-<input
-type="text"
-class="form-control"
-th:field="*{nombre}"
-required>
-
-</div>
-
-<div class="mb-3">
-
-<label>Símbolo</label>
-
-<input
-type="text"
-class="form-control"
-th:field="*{simbolo}"
-required>
-
-</div>
-
-<div class="mb-3">
-
-<label>Código ISO (ej: USD, EUR, DOP)</label>
-
-<input
-type="text"
-maxlength="3"
-class="form-control text-uppercase"
-th:field="*{codigoIso}"
-placeholder="Usado para consultar el WS público de tasa cambiaria">
-
-</div>
-
-<div class="mb-3">
-
-<label>Última Tasa Cambiaria</label>
-
-<input
-type="number"
-step="0.0001"
-min="0"
-class="form-control"
-th:field="*{ultimaTasaCambiaria}"
-required>
-
-</div>
-
-<div class="mb-3">
-
-<label>Estado</label>
-
-<select class="form-select" th:field="*{estado}">
-
-<option value="ACTIVO">Activo</option>
-
-<option value="INACTIVO">Inactivo</option>
-
-</select>
-
-</div>
-
-<button class="btn btn-primary">
-
-Guardar
-
-</button>
-
-<a href="/monedas" class="btn btn-secondary">
-
-Cancelar
-
-</a>
-
-</form>
-
-</div>
-
 </body>
-
 </html>

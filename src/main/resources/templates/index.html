@@ -1,347 +1,99 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de Contabilidad</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-
-        :root{
-            --bg: #EEF0E9;
-            --surface: #FFFFFF;
-            --ink: #1B2A2E;
-            --ink-soft: #55625F;
-            --primary: #1F5E4C;
-            --primary-dark: #143F33;
-            --accent: #A9792C;
-            --border: #DCDFD3;
-        }
-
-        *{ box-sizing: border-box; }
-
-        body{
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font-family: 'Inter', system-ui, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a{ text-decoration: none; }
-
-        .top-bar{
-            background: var(--primary-dark);
-            color: #F4F5EF;
-            padding: 0.9rem 0;
-        }
-
-        .top-bar .wrap{
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .top-bar .mark{
-            font-family: 'IBM Plex Mono', monospace;
-            font-weight: 600;
-            font-size: 0.8rem;
-            background: var(--accent);
-            color: #1B1305;
-            padding: 0.15rem 0.5rem;
-            border-radius: 3px;
-            letter-spacing: 0.03em;
-        }
-
-        .top-bar .brand{
-            font-weight: 600;
-            font-size: 0.95rem;
-            letter-spacing: 0.01em;
-        }
-
-        main{
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 3.2rem 1.5rem 4rem;
-        }
-
-        .hero{
-            margin-bottom: 2.6rem;
-        }
-
-        .hero .eyebrow{
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.78rem;
-            color: var(--primary);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin: 0 0 0.6rem;
-        }
-
-        .hero h1{
-            font-family: 'Fraunces', serif;
-            font-weight: 500;
-            font-size: 2.6rem;
-            line-height: 1.15;
-            margin: 0 0 0.7rem;
-            color: var(--primary-dark);
-        }
-
-        .hero p{
-            font-size: 1.02rem;
-            color: var(--ink-soft);
-            max-width: 46ch;
-            margin: 0;
-        }
-
-        .stats{
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            margin-top: 2.2rem;
-        }
-
-        .stat{
-            background: var(--surface);
-            padding: 1rem 1.1rem;
-        }
-
-        .stat .n{
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-dark);
-            display: block;
-        }
-
-        .stat .l{
-            font-size: 0.76rem;
-            color: var(--ink-soft);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .section-label{
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.78rem;
-            color: var(--ink-soft);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin: 2.6rem 0 0.9rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .module-list{
-            display: flex;
-            flex-direction: column;
-        }
-
-        .module{
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-            padding: 1.05rem 0.4rem;
-            border-bottom: 1px solid var(--border);
-            transition: background 0.15s ease, padding-left 0.15s ease;
-        }
-
-        .module:hover{
-            background: var(--surface);
-            padding-left: 0.75rem;
-        }
-
-        .module .code{
-            font-family: 'IBM Plex Mono', monospace;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--accent);
-            background: rgba(169,121,44,0.1);
-            border-radius: 6px;
-            width: 2.6rem;
-            height: 2.6rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .module .info{
-            flex-grow: 1;
-            min-width: 0;
-        }
-
-        .module .info h5{
-            font-family: 'Fraunces', serif;
-            font-weight: 500;
-            font-size: 1.08rem;
-            margin: 0 0 0.15rem;
-            color: var(--ink);
-        }
-
-        .module .info p{
-            margin: 0;
-            font-size: 0.86rem;
-            color: var(--ink-soft);
-        }
-
-        .module .go{
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--primary);
-            white-space: nowrap;
-            padding: 0.4rem 0.85rem;
-            border: 1px solid var(--primary);
-            border-radius: 5px;
-            flex-shrink: 0;
-        }
-
-        .module .go:hover{
-            background: var(--primary);
-            color: #fff;
-        }
-
-        footer{
-            background: var(--primary-dark);
-            color: #C9D3CD;
-            text-align: center;
-            padding: 1.6rem;
-            font-size: 0.85rem;
-        }
-
-        footer strong{ color: #F4F5EF; }
-
-        @media (max-width: 620px){
-            .stats{ grid-template-columns: repeat(2, 1fr); }
-            .hero h1{ font-size: 2.05rem; }
-            .module .go{ display: none; }
-        }
-
-    </style>
-
-</head>
-
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
 <body>
+<div class="app">
 
-    <div class="top-bar">
-        <div class="wrap">
-            <span class="mark">SC</span>
-            <span class="brand">Sistema de Contabilidad</span>
-        </div>
-    </div>
+    <aside th:replace="~{fragments/layout :: sidebar('inicio')}"></aside>
 
-    <main>
+    <main class="main">
 
-        <div class="hero">
-            <p class="eyebrow">Panel principal</p>
-            <h1>Libro y catálogo, en un solo lugar</h1>
-            <p>Configura tu catálogo de cuentas y registra la operación contable del período — incluyendo lo que te envían los sistemas auxiliares vía WS.</p>
-
-            <div class="stats">
-                <div class="stat">
-                    <span class="n" th:text="${cuentasActivas}">0</span>
-                    <span class="l">Cuentas activas</span>
-                </div>
-                <div class="stat">
-                    <span class="n" th:text="${monedas}">0</span>
-                    <span class="l">Monedas</span>
-                </div>
-                <div class="stat">
-                    <span class="n" th:text="${auxiliaresActivos}">0</span>
-                    <span class="l">Auxiliares</span>
-                </div>
-                <div class="stat">
-                    <span class="n" th:text="${asientosRegistrados}">0</span>
-                    <span class="l">Asientos</span>
-                </div>
+        <header class="page-head">
+            <div>
+                <div class="crumbs">Panel principal</div>
+                <h1>Libro y catálogo, en un solo lugar</h1>
+                <p class="sub">Configura tu catálogo de cuentas y registra la operación contable del período, incluyendo lo que te envían los sistemas auxiliares vía WS.</p>
             </div>
-        </div>
+            <div class="head-actions">
+                <a href="/entradas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva entrada</a>
+            </div>
+        </header>
 
-        <p class="section-label">Catálogos</p>
-        <div class="module-list">
+        <section class="kpis">
+            <div class="kpi feature">
+                <div class="k-top">Cuentas activas <i class="bi bi-journal-bookmark"></i></div>
+                <span class="k-num" th:text="${cuentasActivas}">0</span>
+            </div>
+            <div class="kpi">
+                <div class="k-top">Monedas <i class="bi bi-currency-exchange"></i></div>
+                <span class="k-num" th:text="${monedas}">0</span>
+            </div>
+            <div class="kpi">
+                <div class="k-top">Auxiliares <i class="bi bi-plug"></i></div>
+                <span class="k-num" th:text="${auxiliaresActivos}">0</span>
+            </div>
+            <div class="kpi">
+                <div class="k-top">Asientos <i class="bi bi-receipt"></i></div>
+                <span class="k-num" th:text="${asientosRegistrados}">0</span>
+            </div>
+        </section>
 
-            <a class="module" href="/tipos-cuenta">
-                <span class="code">01</span>
-                <span class="info">
-                    <h5>Tipos de Cuenta</h5>
-                    <p>Activo, Pasivo, Capital, Ingresos y Gastos — el origen de cada movimiento.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
+        <div class="home-grid">
 
-            <a class="module" href="/monedas">
-                <span class="code">02</span>
-                <span class="info">
-                    <h5>Tipos de Moneda</h5>
-                    <p>Catálogo de monedas y su tasa cambiaria, sincronizable con el WS público.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
+            <section>
+                <p class="section-title">Catálogos</p>
+                <div class="tiles">
+                    <a class="tile" href="/tipos-cuenta">
+                        <span class="t-icon"><i class="bi bi-diagram-3"></i></span>
+                        <h3>Tipos de Cuenta</h3>
+                        <p>Activo, Pasivo, Capital, Ingresos y Gastos: el origen de cada movimiento.</p>
+                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                    <a class="tile" href="/monedas">
+                        <span class="t-icon"><i class="bi bi-currency-exchange"></i></span>
+                        <h3>Tipos de Moneda</h3>
+                        <p>Catálogo de monedas y su tasa cambiaria, sincronizable con el WS público.</p>
+                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                    <a class="tile" href="/cuentas">
+                        <span class="t-icon"><i class="bi bi-journal-bookmark"></i></span>
+                        <h3>Cuentas Contables</h3>
+                        <p>Tu catálogo de cuentas, con jerarquía de cuentas mayores y auxiliares.</p>
+                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                    <a class="tile" href="/auxiliares">
+                        <span class="t-icon"><i class="bi bi-plug"></i></span>
+                        <h3>Auxiliares</h3>
+                        <p>Los sistemas de otros grupos que registran asientos en tu contabilidad.</p>
+                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                </div>
+            </section>
 
-            <a class="module" href="/cuentas">
-                <span class="code">03</span>
-                <span class="info">
-                    <h5>Cuentas Contables</h5>
-                    <p>Tu catálogo de cuentas, con jerarquía de cuentas mayores y auxiliares.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
+            <section>
+                <p class="section-title">Operación diaria</p>
+                <div class="ops">
+                    <h3>Registro contable</h3>
+                    <p>Los asientos del período, manuales o recibidos por WS.</p>
 
-            <a class="module" href="/auxiliares">
-                <span class="code">04</span>
-                <span class="info">
-                    <h5>Auxiliares</h5>
-                    <p>Los sistemas de otros grupos que registran asientos en tu contabilidad.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
+                    <a class="ops-link" href="/entradas">
+                        <i class="bi bi-receipt"></i>
+                        <span>Entradas Contables<small>Todos los asientos registrados</small></span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a class="ops-link" href="/entradas/buscar">
+                        <i class="bi bi-funnel"></i>
+                        <span>Consulta por Criterios<small>Por cuenta, auxiliar, fecha o estado</small></span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
 
-        </div>
-
-        <p class="section-label">Operación diaria</p>
-        <div class="module-list">
-
-            <a class="module" href="/entradas">
-                <span class="code">05</span>
-                <span class="info">
-                    <h5>Entradas Contables</h5>
-                    <p>Todos los asientos registrados, manuales o recibidos por WS.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
-
-            <a class="module" href="/entradas/buscar">
-                <span class="code">06</span>
-                <span class="info">
-                    <h5>Consulta por Criterios</h5>
-                    <p>Filtra entradas por cuenta, auxiliar, rango de fecha o estado.</p>
-                </span>
-                <span class="go">Abrir →</span>
-            </a>
+                    <a href="/entradas/nuevo" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Registrar asiento</a>
+                </div>
+            </section>
 
         </div>
 
     </main>
-
-    <footer>
-        <strong>Proyecto Segundo Parcial</strong><br>
-        Bryan Sanchez · A00107744 &nbsp;·&nbsp; Luis Acevedo · A00107920
-    </footer>
-
+</div>
 </body>
-
 </html>

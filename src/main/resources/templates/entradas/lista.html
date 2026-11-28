@@ -1,115 +1,72 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-
-<meta charset="UTF-8">
-
-<title>Entradas Contables</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet" th:href="@{/css/style.css}">
-
-</head>
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entradas Contables')}"></head>
 <body>
+<div class="app">
 
-<nav class="navbar navbar-dark bg-primary">
-<div class="container">
-<a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sistema de Contabilidad</a>
+    <aside th:replace="~{fragments/layout :: sidebar('entradas')}"></aside>
+
+    <main class="main">
+
+        <header class="page-head">
+            <div>
+                <nav class="crumbs"><a href="/">Inicio</a><span>/</span>Operación</nav>
+                <h1>Entradas Contables</h1>
+                <p class="sub">Todos los asientos registrados, manuales o recibidos por WS.</p>
+            </div>
+            <div class="head-actions">
+                <a href="/entradas/buscar" class="btn btn-ghost"><i class="bi bi-funnel"></i> Consulta por criterios</a>
+                <a href="/entradas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva entrada</a>
+            </div>
+        </header>
+
+        <div th:if="${mensajeExito}" class="note note-ok"><i class="bi bi-check-circle"></i><span th:text="${mensajeExito}"></span></div>
+        <div th:if="${mensajeError}" class="note note-err"><i class="bi bi-exclamation-circle"></i><span th:text="${mensajeError}"></span></div>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Asientos</h2>
+                <span class="count" th:text="${#lists.size(lista)} + ' asientos'">0 asientos</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>No. asiento</th>
+                            <th>Fecha</th>
+                            <th>Cuenta</th>
+                            <th>Auxiliar</th>
+                            <th class="num">Débito</th>
+                            <th class="num">Crédito</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${lista}">
+                            <td><span th:if="${item.numeroAsiento != null}" class="code-tag" th:text="${item.numeroAsiento}"></span><span th:unless="${item.numeroAsiento != null}" class="id">—</span></td>
+                            <td class="id" th:text="${item.fecha}"></td>
+                            <td class="strong" th:text="${item.cuenta != null} ? ${item.cuenta.nombre} : '—'"></td>
+                            <td class="muted" th:text="${item.auxiliar != null} ? ${item.auxiliar.nombre} : '—'"></td>
+                            <td class="num" th:text="${item.debito != null} ? ${#numbers.formatDecimal(item.debito, 1, 'COMMA', 2, 'POINT')} : '—'"></td>
+                            <td class="num" th:text="${item.credito != null} ? ${#numbers.formatDecimal(item.credito, 1, 'COMMA', 2, 'POINT')} : '—'"></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td>
+                                <div class="row-actions">
+                                    <a th:href="@{/entradas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Editar</a>
+                                    <a th:href="@{/entradas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('¿Eliminar esta entrada?');"><i class="bi bi-trash3"></i> Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(lista)}">
+                            <td colspan="8" class="empty"><i class="bi bi-inbox"></i>Aún no hay entradas registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
 </div>
-</nav>
-
-<div class="container mt-5">
-
-<div class="d-flex justify-content-between">
-
-<h2>Entradas Contables</h2>
-
-<div>
-
-<a href="/entradas/buscar" class="btn btn-outline-primary me-2">
-
-🔎 Consulta por Criterios
-
-</a>
-
-<a href="/entradas/nuevo" class="btn btn-success">
-
-Nueva Entrada
-
-</a>
-
-</div>
-
-</div>
-
-<table class="table table-striped table-bordered mt-4">
-
-<thead class="table-dark">
-
-<tr>
-
-<th>No. Asiento</th>
-
-<th>Fecha</th>
-
-<th>Cuenta</th>
-
-<th>Auxiliar</th>
-
-<th>Débito</th>
-
-<th>Crédito</th>
-
-<th>Estado</th>
-
-<th>Acciones</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr th:each="item:${lista}">
-
-<td th:text="${item.numeroAsiento}"></td>
-
-<td th:text="${item.fecha}"></td>
-
-<td th:text="${item.cuenta.nombre}"></td>
-
-<td th:text="${item.auxiliar.nombre}"></td>
-
-<td th:text="${item.debito}"></td>
-
-<td th:text="${item.credito}"></td>
-
-<td th:text="${item.estado}"></td>
-
-<td>
-
-<a th:href="@{/entradas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">Editar</a>
-
-<a th:href="@{/entradas/eliminar/{id}(id=${item.id})}" class="btn btn-danger btn-sm">Eliminar</a>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-<a href="/" class="btn btn-secondary">
-
-Volver
-
-</a>
-
-</div>
-
 </body>
-
 </html>
