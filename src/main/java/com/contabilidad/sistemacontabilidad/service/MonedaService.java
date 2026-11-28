@@ -65,19 +65,19 @@ public class MonedaService {
         try{
             respuesta = restTemplate.getForObject(URL_WS_TASA_CAMBIARIA, TasaCambiariaWsResponse.class);
         }catch(RestClientException e){
-            log.error("No se pudo consultar el WS público de tasa cambiaria", e);
-            throw new IllegalStateException("No se pudo conectar con el Servicio Web Público de Tasa Cambiaria. Intente nuevamente más tarde.");
+            log.error("Could not query the public exchange rate web service", e);
+            throw new IllegalStateException("Could not connect to the public exchange rate web service. Please try again later.");
         }
 
         if(respuesta == null || !"success".equalsIgnoreCase(respuesta.getResult()) || respuesta.getRates() == null){
-            throw new IllegalStateException("El Servicio Web Público de Tasa Cambiaria devolvió una respuesta inválida.");
+            throw new IllegalStateException("The public exchange rate web service returned an invalid response.");
         }
 
         Map<String, BigDecimal> tasasRespectoUSD = respuesta.getRates();
         BigDecimal dopPorUsd = tasasRespectoUSD.get(MONEDA_BASE_LOCAL);
 
         if(dopPorUsd == null){
-            throw new IllegalStateException("El WS público no incluyó una tasa para " + MONEDA_BASE_LOCAL + ".");
+            throw new IllegalStateException("The public web service did not include a rate for " + MONEDA_BASE_LOCAL + ".");
         }
 
         int actualizadas = 0;
@@ -102,7 +102,7 @@ public class MonedaService {
             BigDecimal tasaMonedaPorUsd = tasasRespectoUSD.get(codigo);
 
             if(tasaMonedaPorUsd == null || tasaMonedaPorUsd.compareTo(BigDecimal.ZERO) == 0){
-                log.warn("El WS público no incluyó tasa para el código {}, se omite", codigo);
+                log.warn("The public web service did not include a rate for code {}, skipping", codigo);
                 continue;
             }
 

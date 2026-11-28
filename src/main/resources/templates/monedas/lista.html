@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Tipos de Moneda')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Currencies')}"></head>
 <body>
 <div class="app">
 
@@ -10,15 +10,15 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span>Catálogos</nav>
-                <h1>Tipos de Moneda</h1>
-                <p class="sub">Monedas del sistema y su última tasa cambiaria.</p>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span>Catalogs</nav>
+                <h1>Currencies</h1>
+                <p class="sub">System currencies and their latest exchange rate.</p>
             </div>
             <div class="head-actions">
                 <form th:action="@{/monedas/actualizar-tasas}" method="post">
-                    <button type="submit" class="btn btn-gold"><i class="bi bi-arrow-repeat"></i> Actualizar tasas (WS público)</button>
+                    <button type="submit" class="btn btn-gold"><i class="bi bi-arrow-repeat"></i> Update rates (public WS)</button>
                 </form>
-                <a href="/monedas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva moneda</a>
+                <a href="/monedas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New currency</a>
             </div>
         </header>
 
@@ -27,19 +27,19 @@
 
         <section class="panel">
             <div class="panel-head">
-                <h2>Monedas registradas</h2>
-                <span class="count" th:text="${#lists.size(lista)} + ' registros'">0 registros</span>
+                <h2>Registered currencies</h2>
+                <span class="count" th:text="${#lists.size(lista)} + ' records'">0 records</span>
             </div>
             <div class="table-wrap">
                 <table class="data">
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Símbolo</th>
-                            <th>Código ISO</th>
-                            <th class="num">Última tasa cambiaria</th>
-                            <th>Estado</th>
+                            <th>Name</th>
+                            <th>Symbol</th>
+                            <th>ISO code</th>
+                            <th class="num">Latest exchange rate</th>
+                            <th>Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -50,16 +50,16 @@
                             <td th:text="${item.simbolo}"></td>
                             <td><span class="code-tag" th:if="${item.codigoIso}" th:text="${item.codigoIso}"></span></td>
                             <td class="num" th:text="${item.ultimaTasaCambiaria != null} ? ${#numbers.formatDecimal(item.ultimaTasaCambiaria, 1, 'COMMA', 4, 'POINT')} : '—'"></td>
-                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'ACTIVE' : 'INACTIVE'"></span></td>
                             <td>
                                 <div class="row-actions">
-                                    <a th:href="@{/monedas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Editar</a>
-                                    <a th:href="@{/monedas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('¿Eliminar esta moneda?');"><i class="bi bi-trash3"></i> Eliminar</a>
+                                    <a th:href="@{/monedas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Edit</a>
+                                    <a th:href="@{/monedas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('Delete this currency?');"><i class="bi bi-trash3"></i> Delete</a>
                                 </div>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(lista)}">
-                            <td colspan="7" class="empty"><i class="bi bi-inbox"></i>Aún no hay monedas registradas.</td>
+                            <td colspan="7" class="empty"><i class="bi bi-inbox"></i>No currencies registered yet.</td>
                         </tr>
                     </tbody>
                 </table>

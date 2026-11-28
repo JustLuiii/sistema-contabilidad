@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Auxiliar')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Subsidiary System')}"></head>
 <body>
 <div class="app">
 
@@ -10,8 +10,8 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span><a href="/auxiliares">Auxiliares</a></nav>
-                <h1 th:text="${auxiliar.id == null} ? 'Nuevo auxiliar' : 'Editar auxiliar'">Auxiliar</h1>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/auxiliares">Subsidiary Systems</a></nav>
+                <h1 th:text="${auxiliar.id == null} ? 'New subsidiary system' : 'Edit subsidiary system'">Subsidiary System</h1>
             </div>
         </header>
 
@@ -19,29 +19,29 @@
 
             <input type="hidden" th:field="*{id}">
 
-            <div class="panel-head"><h2>Datos del auxiliar</h2></div>
+            <div class="panel-head"><h2>System details</h2></div>
 
             <div class="panel-body form-grid">
                 <div>
-                    <label class="form-label">Nombre</label>
+                    <label class="form-label">Name</label>
                     <input class="form-control" th:field="*{nombre}" required>
                 </div>
                 <div>
-                    <label class="form-label">Estado</label>
+                    <label class="form-label">Status</label>
                     <select class="form-select" th:field="*{estado}">
-                        <option value="ACTIVO">Activo</option>
-                        <option value="INACTIVO">Inactivo</option>
+                        <option value="ACTIVO">Active</option>
+                        <option value="INACTIVO">Inactive</option>
                     </select>
                 </div>
                 <div class="full">
-                    <label class="form-label">Descripción</label>
+                    <label class="form-label">Description</label>
                     <input class="form-control" th:field="*{descripcion}" required>
                 </div>
             </div>
 
             <div class="form-actions">
-                <a href="/auxiliares" class="btn btn-ghost">Cancelar</a>
-                <button class="btn btn-brand"><i class="bi bi-check2"></i> Guardar</button>
+                <a href="/auxiliares" class="btn btn-ghost">Cancel</a>
+                <button class="btn btn-brand"><i class="bi bi-check2"></i> Save</button>
             </div>
 
         </form>

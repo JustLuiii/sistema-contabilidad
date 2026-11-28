@@ -63,14 +63,14 @@ public class EntradaContableService {
 
         Auxiliar auxiliar = auxiliarRepository.findById(request.getAuxiliarId())
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "No existe un Auxiliar con id " + request.getAuxiliarId()));
+                        "No subsidiary system exists with id " + request.getAuxiliarId()));
 
         if(auxiliar.getEstado() != Estado.ACTIVO){
-            throw new IllegalArgumentException("El Auxiliar '" + auxiliar.getNombre() + "' está inactivo");
+            throw new IllegalArgumentException("Subsidiary system '" + auxiliar.getNombre() + "' is inactive");
         }
 
         if(request.getCuentaDebitoId().equals(request.getCuentaCreditoId())){
-            throw new IllegalArgumentException("La cuenta a debitar y la cuenta a acreditar no pueden ser la misma");
+            throw new IllegalArgumentException("The debit and credit accounts cannot be the same");
         }
 
         CuentaContable cuentaDebito = obtenerCuentaValida(request.getCuentaDebitoId());
@@ -112,15 +112,15 @@ public class EntradaContableService {
 
         CuentaContable cuenta = cuentaRepository.findById(cuentaId)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "No existe una Cuenta Contable con id " + cuentaId));
+                        "No ledger account exists with id " + cuentaId));
 
         if(cuenta.getEstado() != Estado.ACTIVO){
-            throw new IllegalArgumentException("La Cuenta '" + cuenta.getNombre() + "' está inactiva");
+            throw new IllegalArgumentException("Account '" + cuenta.getNombre() + "' is inactive");
         }
 
         if(!cuenta.isPermiteTransacciones()){
             throw new IllegalArgumentException(
-                    "La Cuenta '" + cuenta.getNombre() + "' no permite transacciones directas (es una cuenta mayor/agrupadora)");
+                    "Account '" + cuenta.getNombre() + "' does not allow direct postings (it is a control/parent account)");
         }
 
         return cuenta;

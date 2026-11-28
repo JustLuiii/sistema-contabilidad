@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <!-- =========================================================
-     Piezas compartidas por todas las pantallas:
-     - head(title): metadatos, fuentes, Bootstrap y estilos
-     - sidebar(active): menú lateral con el módulo activo
+     Pieces shared by every screen:
+     - head(title): metadata, fonts, Bootstrap and styles
+     - sidebar(active): side menu with the active module
      ========================================================= -->
 
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title} + ' · Sistema de Contabilidad'">Sistema de Contabilidad</title>
+    <title th:text="${title} + ' · Accounting System'">Accounting System</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,49 +26,49 @@
 <aside th:fragment="sidebar(active)" class="sidebar">
 
     <a class="sb-brand" href="/">
-        <span class="sb-mark">SC</span>
+        <span class="sb-mark">AS</span>
         <span class="sb-name">
-            <strong>Contabilidad</strong>
-            <small>Sistema contable</small>
+            <strong>Accounting</strong>
+            <small>Accounting system</small>
         </span>
     </a>
 
     <nav class="sb-nav">
 
         <a href="/" th:classappend="${active == 'inicio'} ? 'active'">
-            <i class="bi bi-grid-1x2"></i><span>Inicio</span>
+            <i class="bi bi-grid-1x2"></i><span>Home</span>
         </a>
 
-        <p class="sb-group">Catálogos</p>
+        <p class="sb-group">Catalogs</p>
 
         <a href="/tipos-cuenta" th:classappend="${active == 'tipos-cuenta'} ? 'active'">
-            <i class="bi bi-diagram-3"></i><span>Tipos de Cuenta</span>
+            <i class="bi bi-diagram-3"></i><span>Account Types</span>
         </a>
         <a href="/monedas" th:classappend="${active == 'monedas'} ? 'active'">
-            <i class="bi bi-currency-exchange"></i><span>Monedas</span>
+            <i class="bi bi-currency-exchange"></i><span>Currencies</span>
         </a>
         <a href="/cuentas" th:classappend="${active == 'cuentas'} ? 'active'">
-            <i class="bi bi-journal-bookmark"></i><span>Cuentas Contables</span>
+            <i class="bi bi-journal-bookmark"></i><span>Chart of Accounts</span>
         </a>
         <a href="/auxiliares" th:classappend="${active == 'auxiliares'} ? 'active'">
-            <i class="bi bi-plug"></i><span>Auxiliares</span>
+            <i class="bi bi-plug"></i><span>Subsidiary Systems</span>
         </a>
 
-        <p class="sb-group">Operación</p>
+        <p class="sb-group">Operations</p>
 
         <a href="/entradas" th:classappend="${active == 'entradas'} ? 'active'">
-            <i class="bi bi-receipt"></i><span>Entradas Contables</span>
+            <i class="bi bi-receipt"></i><span>Journal Entries</span>
         </a>
         <a href="/entradas/buscar" th:classappend="${active == 'buscar'} ? 'active'">
-            <i class="bi bi-funnel"></i><span>Consulta por Criterios</span>
+            <i class="bi bi-funnel"></i><span>Advanced Search</span>
         </a>
 
     </nav>
 
     <div class="sb-foot">
-        <strong>Proyecto Segundo Parcial</strong>
-        Bryan Sanchez · A00107744<br>
-        Luis Acevedo · A00107920
+        <strong>Course project · Universidad APEC</strong>
+        Bryan Sanchez<br>
+        Luis Acevedo
     </div>
 
 </aside>

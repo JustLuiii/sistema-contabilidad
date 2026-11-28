@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
 <body>
 <div class="app">
 
@@ -10,30 +10,30 @@
 
         <header class="page-head">
             <div>
-                <div class="crumbs">Panel principal</div>
-                <h1>Libro y catálogo, en un solo lugar</h1>
-                <p class="sub">Configura tu catálogo de cuentas y registra la operación contable del período, incluyendo lo que te envían los sistemas auxiliares vía WS.</p>
+                <div class="crumbs">Dashboard</div>
+                <h1>Ledger and chart of accounts, in one place</h1>
+                <p class="sub">Set up your chart of accounts and record the period's accounting activity, including entries sent by subsidiary systems through the web service.</p>
             </div>
             <div class="head-actions">
-                <a href="/entradas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva entrada</a>
+                <a href="/entradas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New entry</a>
             </div>
         </header>
 
         <section class="kpis">
             <div class="kpi feature">
-                <div class="k-top">Cuentas activas <i class="bi bi-journal-bookmark"></i></div>
+                <div class="k-top">Active accounts <i class="bi bi-journal-bookmark"></i></div>
                 <span class="k-num" th:text="${cuentasActivas}">0</span>
             </div>
             <div class="kpi">
-                <div class="k-top">Monedas <i class="bi bi-currency-exchange"></i></div>
+                <div class="k-top">Currencies <i class="bi bi-currency-exchange"></i></div>
                 <span class="k-num" th:text="${monedas}">0</span>
             </div>
             <div class="kpi">
-                <div class="k-top">Auxiliares <i class="bi bi-plug"></i></div>
+                <div class="k-top">Subsidiary systems <i class="bi bi-plug"></i></div>
                 <span class="k-num" th:text="${auxiliaresActivos}">0</span>
             </div>
             <div class="kpi">
-                <div class="k-top">Asientos <i class="bi bi-receipt"></i></div>
+                <div class="k-top">Journal entries <i class="bi bi-receipt"></i></div>
                 <span class="k-num" th:text="${asientosRegistrados}">0</span>
             </div>
         </section>
@@ -41,53 +41,53 @@
         <div class="home-grid">
 
             <section>
-                <p class="section-title">Catálogos</p>
+                <p class="section-title">Catalogs</p>
                 <div class="tiles">
                     <a class="tile" href="/tipos-cuenta">
                         <span class="t-icon"><i class="bi bi-diagram-3"></i></span>
-                        <h3>Tipos de Cuenta</h3>
-                        <p>Activo, Pasivo, Capital, Ingresos y Gastos: el origen de cada movimiento.</p>
-                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                        <h3>Account Types</h3>
+                        <p>Assets, Liabilities, Equity, Revenue and Expenses: the origin of every transaction.</p>
+                        <span class="t-go">Open <i class="bi bi-arrow-right"></i></span>
                     </a>
                     <a class="tile" href="/monedas">
                         <span class="t-icon"><i class="bi bi-currency-exchange"></i></span>
-                        <h3>Tipos de Moneda</h3>
-                        <p>Catálogo de monedas y su tasa cambiaria, sincronizable con el WS público.</p>
-                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                        <h3>Currencies</h3>
+                        <p>Currency catalog and exchange rates, synced with a public web service.</p>
+                        <span class="t-go">Open <i class="bi bi-arrow-right"></i></span>
                     </a>
                     <a class="tile" href="/cuentas">
                         <span class="t-icon"><i class="bi bi-journal-bookmark"></i></span>
-                        <h3>Cuentas Contables</h3>
-                        <p>Tu catálogo de cuentas, con jerarquía de cuentas mayores y auxiliares.</p>
-                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                        <h3>Chart of Accounts</h3>
+                        <p>Your chart of accounts, with a hierarchy of control and detail accounts.</p>
+                        <span class="t-go">Open <i class="bi bi-arrow-right"></i></span>
                     </a>
                     <a class="tile" href="/auxiliares">
                         <span class="t-icon"><i class="bi bi-plug"></i></span>
-                        <h3>Auxiliares</h3>
-                        <p>Los sistemas de otros grupos que registran asientos en tu contabilidad.</p>
-                        <span class="t-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                        <h3>Subsidiary Systems</h3>
+                        <p>External systems (billing, payroll, AR, AP) that post entries to your ledger.</p>
+                        <span class="t-go">Open <i class="bi bi-arrow-right"></i></span>
                     </a>
                 </div>
             </section>
 
             <section>
-                <p class="section-title">Operación diaria</p>
+                <p class="section-title">Daily operations</p>
                 <div class="ops">
-                    <h3>Registro contable</h3>
-                    <p>Los asientos del período, manuales o recibidos por WS.</p>
+                    <h3>General ledger</h3>
+                    <p>The period's journal entries, manual or received through the web service.</p>
 
                     <a class="ops-link" href="/entradas">
                         <i class="bi bi-receipt"></i>
-                        <span>Entradas Contables<small>Todos los asientos registrados</small></span>
+                        <span>Journal Entries<small>All recorded entries</small></span>
                         <i class="bi bi-arrow-right"></i>
                     </a>
                     <a class="ops-link" href="/entradas/buscar">
                         <i class="bi bi-funnel"></i>
-                        <span>Consulta por Criterios<small>Por cuenta, auxiliar, fecha o estado</small></span>
+                        <span>Advanced Search<small>By account, subsidiary system, date or status</small></span>
                         <i class="bi bi-arrow-right"></i>
                     </a>
 
-                    <a href="/entradas/nuevo" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Registrar asiento</a>
+                    <a href="/entradas/nuevo" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Record entry</a>
                 </div>
             </section>
 

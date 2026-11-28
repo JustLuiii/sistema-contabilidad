@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Catálogo de Cuentas')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Chart of Accounts')}"></head>
 <body>
 <div class="app">
 
@@ -10,12 +10,12 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span>Catálogos</nav>
-                <h1>Catálogo de Cuentas</h1>
-                <p class="sub">Cuentas contables con su tipo, moneda, nivel y cuenta mayor.</p>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span>Catalogs</nav>
+                <h1>Chart of Accounts</h1>
+                <p class="sub">Ledger accounts with their type, currency, level and parent account.</p>
             </div>
             <div class="head-actions">
-                <a href="/cuentas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nueva cuenta</a>
+                <a href="/cuentas/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New account</a>
             </div>
         </header>
 
@@ -24,22 +24,22 @@
 
         <section class="panel">
             <div class="panel-head">
-                <h2>Cuentas registradas</h2>
-                <span class="count" th:text="${#lists.size(lista)} + ' cuentas'">0 cuentas</span>
+                <h2>Registered accounts</h2>
+                <span class="count" th:text="${#lists.size(lista)} + ' accounts'">0 accounts</span>
             </div>
             <div class="table-wrap">
                 <table class="data">
                     <thead>
                         <tr>
-                            <th>Código</th>
-                            <th>Nombre</th>
-                            <th>Tipo</th>
-                            <th>Moneda</th>
-                            <th>Nivel</th>
-                            <th>Cuenta mayor</th>
-                            <th>Transacciones</th>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Currency</th>
+                            <th>Level</th>
+                            <th>Parent account</th>
+                            <th>Transactions</th>
                             <th class="num">Balance</th>
-                            <th>Estado</th>
+                            <th>Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -49,20 +49,20 @@
                             <td class="strong" th:text="${item.nombre}"></td>
                             <td class="muted" th:text="${item.tipoCuenta != null} ? ${item.tipoCuenta.nombre} : '—'"></td>
                             <td class="muted" th:text="${item.moneda != null} ? ${item.moneda.nombre} : '—'"></td>
-                            <td><span class="pill pill-gold" th:text="'N' + ${item.nivel}"></span></td>
+                            <td><span class="pill pill-gold" th:text="'L' + ${item.nivel}"></span></td>
                             <td class="id" th:text="${item.cuentaMayor != null ? item.cuentaMayor.codigo : '—'}"></td>
-                            <td><span class="pill" th:classappend="${item.permiteTransacciones} ? 'pill-ok' : 'pill-off'" th:text="${item.permiteTransacciones} ? 'Sí' : 'No'"></span></td>
+                            <td><span class="pill" th:classappend="${item.permiteTransacciones} ? 'pill-ok' : 'pill-off'" th:text="${item.permiteTransacciones} ? 'Yes' : 'No'"></span></td>
                             <td class="num" th:text="${item.balance != null} ? ${#numbers.formatDecimal(item.balance, 1, 'COMMA', 2, 'POINT')} : '—'"></td>
-                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'ACTIVE' : 'INACTIVE'"></span></td>
                             <td>
                                 <div class="row-actions">
-                                    <a th:href="@{/cuentas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Editar</a>
-                                    <a th:href="@{/cuentas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('¿Eliminar esta cuenta?');"><i class="bi bi-trash3"></i> Eliminar</a>
+                                    <a th:href="@{/cuentas/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Edit</a>
+                                    <a th:href="@{/cuentas/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('Delete this account?');"><i class="bi bi-trash3"></i> Delete</a>
                                 </div>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(lista)}">
-                            <td colspan="10" class="empty"><i class="bi bi-inbox"></i>Aún no hay cuentas registradas.</td>
+                            <td colspan="10" class="empty"><i class="bi bi-inbox"></i>No accounts registered yet.</td>
                         </tr>
                     </tbody>
                 </table>

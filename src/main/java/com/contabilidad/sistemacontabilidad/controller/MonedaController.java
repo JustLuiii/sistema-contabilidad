@@ -73,7 +73,7 @@ public String eliminar(@PathVariable Long id){
         try{
             int actualizadas = service.actualizarTasasDesdeWS();
             redirectAttributes.addFlashAttribute("mensajeExito",
-                    "Tasas cambiarias actualizadas correctamente (" + actualizadas + " moneda(s)).");
+                    "Exchange rates updated successfully (" + actualizadas + " currencies).");
         }catch(IllegalStateException e){
             redirectAttributes.addFlashAttribute("mensajeError", e.getMessage());
         }

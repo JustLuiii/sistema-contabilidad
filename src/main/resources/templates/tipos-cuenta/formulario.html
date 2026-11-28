@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Tipo de Cuenta')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Account Type')}"></head>
 <body>
 <div class="app">
 
@@ -10,8 +10,8 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span><a href="/tipos-cuenta">Tipos de Cuenta</a></nav>
-                <h1 th:text="${tipoCuenta.id == null} ? 'Nuevo tipo de cuenta' : 'Editar tipo de cuenta'">Tipo de Cuenta</h1>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/tipos-cuenta">Account Types</a></nav>
+                <h1 th:text="${tipoCuenta.id == null} ? 'New account type' : 'Edit account type'">Account Type</h1>
             </div>
         </header>
 
@@ -19,32 +19,32 @@
 
             <input type="hidden" th:field="*{id}">
 
-            <div class="panel-head"><h2>Datos del tipo de cuenta</h2></div>
+            <div class="panel-head"><h2>Account type details</h2></div>
 
             <div class="panel-body form-grid">
                 <div class="full">
-                    <label class="form-label">Nombre</label>
+                    <label class="form-label">Name</label>
                     <input type="text" class="form-control" th:field="*{nombre}" required>
                 </div>
                 <div>
-                    <label class="form-label">Origen</label>
+                    <label class="form-label">Normal balance</label>
                     <select class="form-select" th:field="*{origen}">
-                        <option value="DB">DB - Débito</option>
-                        <option value="CR">CR - Crédito</option>
+                        <option value="DB">DB - Debit</option>
+                        <option value="CR">CR - Credit</option>
                     </select>
                 </div>
                 <div>
-                    <label class="form-label">Estado</label>
+                    <label class="form-label">Status</label>
                     <select class="form-select" th:field="*{estado}">
-                        <option value="ACTIVO">Activo</option>
-                        <option value="INACTIVO">Inactivo</option>
+                        <option value="ACTIVO">Active</option>
+                        <option value="INACTIVO">Inactive</option>
                     </select>
                 </div>
             </div>
 
             <div class="form-actions">
-                <a href="/tipos-cuenta" class="btn btn-ghost">Cancelar</a>
-                <button class="btn btn-brand"><i class="bi bi-check2"></i> Guardar</button>
+                <a href="/tipos-cuenta" class="btn btn-ghost">Cancel</a>
+                <button class="btn btn-brand"><i class="bi bi-check2"></i> Save</button>
             </div>
 
         </form>

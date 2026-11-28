@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Auxiliares')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Subsidiary Systems')}"></head>
 <body>
 <div class="app">
 
@@ -10,12 +10,12 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span>Catálogos</nav>
-                <h1>Auxiliares</h1>
-                <p class="sub">Sistemas de otros grupos que registran asientos en esta contabilidad.</p>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span>Catalogs</nav>
+                <h1>Subsidiary Systems</h1>
+                <p class="sub">External systems that post journal entries to this ledger.</p>
             </div>
             <div class="head-actions">
-                <a href="/auxiliares/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Nuevo auxiliar</a>
+                <a href="/auxiliares/nuevo" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New system</a>
             </div>
         </header>
 
@@ -24,17 +24,17 @@
 
         <section class="panel">
             <div class="panel-head">
-                <h2>Auxiliares registrados</h2>
-                <span class="count" th:text="${#lists.size(lista)} + ' registros'">0 registros</span>
+                <h2>Registered systems</h2>
+                <span class="count" th:text="${#lists.size(lista)} + ' records'">0 records</span>
             </div>
             <div class="table-wrap">
                 <table class="data">
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -43,16 +43,16 @@
                             <td class="id" th:text="${item.id}"></td>
                             <td class="strong" th:text="${item.nombre}"></td>
                             <td class="muted" th:text="${item.descripcion}"></td>
-                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'ACTIVE' : 'INACTIVE'"></span></td>
                             <td>
                                 <div class="row-actions">
-                                    <a th:href="@{/auxiliares/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Editar</a>
-                                    <a th:href="@{/auxiliares/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('¿Eliminar este auxiliar?');"><i class="bi bi-trash3"></i> Eliminar</a>
+                                    <a th:href="@{/auxiliares/editar/{id}(id=${item.id})}" class="act act-edit"><i class="bi bi-pencil"></i> Edit</a>
+                                    <a th:href="@{/auxiliares/eliminar/{id}(id=${item.id})}" class="act act-del" onclick="return confirm('Delete this subsidiary system?');"><i class="bi bi-trash3"></i> Delete</a>
                                 </div>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(lista)}">
-                            <td colspan="5" class="empty"><i class="bi bi-inbox"></i>Aún no hay auxiliares registrados.</td>
+                            <td colspan="5" class="empty"><i class="bi bi-inbox"></i>No subsidiary systems registered yet.</td>
                         </tr>
                     </tbody>
                 </table>

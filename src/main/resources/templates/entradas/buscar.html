@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Consulta por Criterios')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Advanced Search')}"></head>
 <body>
 <div class="app">
 
@@ -10,55 +10,55 @@
 
         <header class="page-head">
             <div>
-                <nav class="crumbs"><a href="/">Inicio</a><span>/</span><a href="/entradas">Entradas Contables</a></nav>
-                <h1>Consulta por Criterios</h1>
-                <p class="sub">Filtra las entradas contables por cuenta, auxiliar, rango de fechas o estado.</p>
+                <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/entradas">Journal Entries</a></nav>
+                <h1>Advanced Search</h1>
+                <p class="sub">Filter journal entries by account, subsidiary system, date range or status.</p>
             </div>
         </header>
 
         <form th:action="@{/entradas/buscar}" method="get" class="panel">
 
-            <div class="panel-head"><h2><i class="bi bi-funnel"></i> Filtros</h2></div>
+            <div class="panel-head"><h2><i class="bi bi-funnel"></i> Filters</h2></div>
 
             <div class="panel-body">
                 <div class="filters">
                     <div>
-                        <label class="form-label">Cuenta</label>
+                        <label class="form-label">Account</label>
                         <select class="form-select" name="cuentaId">
-                            <option value="">Todas</option>
+                            <option value="">All</option>
                             <option th:each="c : ${cuentas}" th:value="${c.id}" th:text="${c.codigo} + ' - ' + ${c.nombre}"
                                     th:selected="${cuentaId != null and cuentaId == c.id}"></option>
                         </select>
                     </div>
                     <div>
-                        <label class="form-label">Auxiliar</label>
+                        <label class="form-label">Subsidiary system</label>
                         <select class="form-select" name="auxiliarId">
-                            <option value="">Todos</option>
+                            <option value="">All</option>
                             <option th:each="a : ${auxiliares}" th:value="${a.id}" th:text="${a.nombre}"
                                     th:selected="${auxiliarId != null and auxiliarId == a.id}"></option>
                         </select>
                     </div>
                     <div>
-                        <label class="form-label">Fecha desde</label>
+                        <label class="form-label">Date from</label>
                         <input type="date" class="form-control" name="fechaDesde" th:value="${fechaDesde}">
                     </div>
                     <div>
-                        <label class="form-label">Fecha hasta</label>
+                        <label class="form-label">Date to</label>
                         <input type="date" class="form-control" name="fechaHasta" th:value="${fechaHasta}">
                     </div>
                     <div>
-                        <label class="form-label">Estado</label>
+                        <label class="form-label">Status</label>
                         <select class="form-select" name="estado">
-                            <option value="">Todos</option>
-                            <option value="ACTIVO" th:selected="${estado != null and estado.name() == 'ACTIVO'}">Activo</option>
-                            <option value="INACTIVO" th:selected="${estado != null and estado.name() == 'INACTIVO'}">Inactivo</option>
+                            <option value="">All</option>
+                            <option value="ACTIVO" th:selected="${estado != null and estado.name() == 'ACTIVO'}">Active</option>
+                            <option value="INACTIVO" th:selected="${estado != null and estado.name() == 'INACTIVO'}">Inactive</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="filters-actions">
-                    <a href="/entradas/buscar" class="btn btn-ghost"><i class="bi bi-x-lg"></i> Limpiar</a>
-                    <button type="submit" class="btn btn-brand"><i class="bi bi-search"></i> Buscar</button>
+                    <a href="/entradas/buscar" class="btn btn-ghost"><i class="bi bi-x-lg"></i> Clear</a>
+                    <button type="submit" class="btn btn-brand"><i class="bi bi-search"></i> Search</button>
                 </div>
             </div>
 
@@ -66,21 +66,21 @@
 
         <section class="panel">
             <div class="panel-head">
-                <h2>Resultados</h2>
-                <span class="count" th:text="${#lists.size(resultados)} + ' encontrados'">0 encontrados</span>
+                <h2>Results</h2>
+                <span class="count" th:text="${#lists.size(resultados)} + ' found'">0 found</span>
             </div>
             <div class="table-wrap">
                 <table class="data">
                     <thead>
                         <tr>
-                            <th>No. asiento</th>
-                            <th>Fecha</th>
-                            <th>Descripción</th>
-                            <th>Cuenta</th>
-                            <th>Auxiliar</th>
-                            <th class="num">Débito</th>
-                            <th class="num">Crédito</th>
-                            <th>Estado</th>
+                            <th>Entry no.</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Account</th>
+                            <th>Subsidiary system</th>
+                            <th class="num">Debit</th>
+                            <th class="num">Credit</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -92,10 +92,10 @@
                             <td class="muted" th:text="${item.auxiliar != null} ? ${item.auxiliar.nombre} : '—'"></td>
                             <td class="num" th:text="${item.debito != null} ? ${#numbers.formatDecimal(item.debito, 1, 'COMMA', 2, 'POINT')} : '—'"></td>
                             <td class="num" th:text="${item.credito != null} ? ${#numbers.formatDecimal(item.credito, 1, 'COMMA', 2, 'POINT')} : '—'"></td>
-                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado}"></span></td>
+                            <td><span class="pill" th:classappend="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'pill-ok' : 'pill-off'" th:text="${item.estado != null and item.estado.name() == 'ACTIVO'} ? 'ACTIVE' : 'INACTIVE'"></span></td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(resultados)}">
-                            <td colspan="8" class="empty"><i class="bi bi-search"></i>No hay resultados para los criterios seleccionados.</td>
+                            <td colspan="8" class="empty"><i class="bi bi-search"></i>No results match the selected criteria.</td>
                         </tr>
                     </tbody>
                 </table>

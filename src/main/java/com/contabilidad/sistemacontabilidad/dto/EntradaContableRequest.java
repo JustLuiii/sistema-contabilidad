@@ -17,19 +17,19 @@ import java.math.BigDecimal;
  */
 public class EntradaContableRequest {
 
-    @NotNull(message = "El identificador del auxiliar origen es obligatorio")
+    @NotNull(message = "The source subsidiary system ID is required")
     private Long auxiliarId;
 
-    @NotNull(message = "La cuenta a debitar (cuentaDebitoId) es obligatoria")
+    @NotNull(message = "The debit account (cuentaDebitoId) is required")
     private Long cuentaDebitoId;
 
-    @NotNull(message = "La cuenta a acreditar (cuentaCreditoId) es obligatoria")
+    @NotNull(message = "The credit account (cuentaCreditoId) is required")
     private Long cuentaCreditoId;
 
     private String descripcion;
 
-    @NotNull(message = "El monto del asiento es obligatorio")
-    @DecimalMin(value = "0.0", inclusive = false, message = "El monto debe ser mayor que cero")
+    @NotNull(message = "The entry amount is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "The amount must be greater than zero")
     private BigDecimal monto;
 
     public Long getAuxiliarId() { return auxiliarId; }

@@ -70,7 +70,7 @@ public class EntradaContableApiController {
                     lineaCredito.getCuenta().getNombre(),
                     lineaDebito.getDebito(),
                     lineaDebito.getEstado().name(),
-                    "Asiento contable registrado correctamente"
+                    "Journal entry recorded successfully"
             );
 
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
